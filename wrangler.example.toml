@@ -1,0 +1,17 @@
+name = "bitwarden-gateway"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+BW_EMAIL = "you@example.com"
+# A fresh UUID for this Worker. Bitwarden treats it as a new device and
+# requires a one-time email verification on first login.
+BW_DEVICE_ID = "00000000-0000-4000-8000-000000000000"
+# Comma-separated source IPs allowed to call the Worker. Empty = any IP
+# (the bearer key still applies). Restrict this if you can.
+ALLOWED_IPS = ""
+
+# Secrets — set with `wrangler secret put <NAME>`, never commit them:
+#   MASTER_KEY_B64 — base64 of the 32-byte derived master key (see derive.py)
+#   PW_HASH_B64    — base64 of the 32-byte derived password hash (see derive.py)
+#   CF_KEY         — a long random bearer key your client presents
