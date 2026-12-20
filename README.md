@@ -79,4 +79,4 @@ curl -X POST https://bitwarden-gateway.<you>.workers.dev \
 
 ## License
 
-MIT
+MITNC-1.0 (MIT + NO CLAUDE) — see LICENSE
